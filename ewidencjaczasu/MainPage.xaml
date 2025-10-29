@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ewidencjaczasu.MainPage"
+             Shell.NavBarIsVisible="False"
+             >
+
+    <ScrollView>
+        <VerticalStackLayout
+            Margin="20" BackgroundColor="#E3F2FD">
+
+
+            <Label Text="Ewidencja Czasu Pracy" HorizontalOptions="Fill"/>
+            <HorizontalStackLayout>
+            <Label Text="Czas rozpoczęcia" HorizontalOptions="Fill"/>
+                <Label Text="" x:Name="EnterDate"/>
+            </HorizontalStackLayout>
+            <Button BackgroundColor="#1976D2" TextColor="White" Text="Zarejestruj Wejscie" Clicked="RegisterEntry" HorizontalOptions="Fill" />
+            <HorizontalStackLayout>
+                <Label Text="Zarejestruj Wyjście"/>
+                <Label Text="" x:Name="ExitDate"/>
+            </HorizontalStackLayout>
+            <Button BackgroundColor="#1976D2" HeightRequest="20" Text="Zarejestruj Wyjscie" TextColor="White" Clicked="RegisterExit" HorizontalOptions="Fill" />
+            <ProgressBar HeightRequest="40"  x:Name="WorkProgressBar"   Progress="0" HorizontalOptions="Fill" />
+            <ListView HorizontalOptions="Fill">
+                <ListView.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Spotkanie zespołu 10:00–11:00</x:String>
+                        <x:String>Analiza projektu 12:00–14:00</x:String>
+                        <x:String>Testy funkcjonalne 15:00–16:00</x:String>
+                    </x:Array>
+                </ListView.ItemsSource>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
